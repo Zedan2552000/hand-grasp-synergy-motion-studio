@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تحليل وتفكيك شامل: بحث Chen et al. (IEEE/ASME T-MECH 2022)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+        @page {
+            size: A4;
+            margin: 14mm 12mm 14mm 12mm;
+            @bottom-right {
+                content: counter(page) " / " counter(pages);
+                font-family: 'Cairo', sans-serif;
+                font-size: 9pt;
+                color: #64748b;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.65;
+            color: #1e293b;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            font-size: 10.2pt;
+        }
+
+        bdi {
+            white-space: nowrap;
+            unicode-bidi: isolate;
+        }
+
+        .header-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+            color: #ffffff;
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(186, 230, 253, 0.2);
+            border: 1px solid rgba(186, 230, 253, 0.45);
+            color: #e0f2fe;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 8.5pt;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.4px;
+        }
+
+        .header-title {
+            font-size: 15.5pt;
+            font-weight: 900;
+            margin: 6px 0 8px 0;
+            line-height: 1.35;
+            color: #ffffff;
+        }
+
+        .header-orig-title {
+            font-size: 9.8pt;
+            color: #bae6fd;
+            font-weight: 600;
+            direction: ltr;
+            text-align: right;
+            margin-bottom: 10px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 10px;
+            font-size: 8.8pt;
+            color: #e0f2fe;
+        }
+
+        .header-meta span strong {
+            color: #ffffff;
+        }
+
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin-bottom: 16px;
+            page-break-inside: avoid;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 7px;
+        }
+
+        .section-icon {
+            font-size: 14pt;
+        }
+
+        .section-title {
+            font-size: 12pt;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .en-term {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-weight: 700;
+            color: #0369a1;
+            background: #f0f9ff;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 9pt;
+            border: 1px solid #bae6fd;
+        }
+
+        .quote-box {
+            background: #f8fafc;
+            border-right: 4px solid #0284c7;
+            padding: 11px 15px;
+            border-radius: 6px;
+            font-size: 9.3pt;
+            color: #334155;
+            margin: 9px 0;
+            line-height: 1.65;
+        }
+
+        .quote-box.en {
+            direction: ltr;
+            text-align: left;
+            border-right: none;
+            border-left: 4px solid #475569;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 8.7pt;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .highlight-box {
+            background: #fefce8;
+            border: 1px solid #fef08a;
+            border-right: 4px solid #eab308;
+            padding: 11px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            color: #713f12;
+            font-size: 9.3pt;
+        }
+
+        .danger-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-right: 4px solid #ef4444;
+            padding: 11px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            color: #991b1b;
+            font-size: 9.3pt;
+        }
+
+        .success-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-right: 4px solid #22c55e;
+            padding: 11px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            color: #166534;
+            font-size: 9.3pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 8.8pt;
+        }
+
+        th {
+            background: #0f172a;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 8px 10px;
+            text-align: right;
+            border: 1px solid #1e293b;
+        }
+
+        td {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e1;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .math-block {
+            direction: ltr;
+            text-align: center;
+            background: #0f172a;
+            color: #38bdf8;
+            font-family: 'Consolas', 'Courier New', monospace;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 9px 0;
+            font-size: 9.2pt;
+            font-weight: 700;
+            border: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-box">
+        <div class="header-badge">IEEE/ASME TRANSACTIONS ON MECHATRONICS (T-MECH) • Q1 (IF: 6.4) • [P04]</div>
+        <h1 class="header-title">تصميم وتجارب يد روبوتية بارعة ثلاثية الأصابع قائمة على الخصائص البيوميكانيكية لتآزرات اليد البشرية</h1>
+        <div class="header-orig-title">Design and Experiments of a Three-Fingered Dexterous Hand Based on Biomechanical Characteristics of Human Hand Synergies</div>
+        <div class="header-meta">
+            <span><strong>المؤلفون:</strong> Wenrui Chen, Yaonan Wang, Zhilan Xiao, Zilong Zhao, Cuo Yan, Zhiyong Li</span>
+            <span><strong>الجهة:</strong> Hunan University, Changsha, China</span>
+            <span><strong>السنة:</strong> 2022</span>
+            <span><strong>DOI:</strong> <bdi dir="ltr">10.1109/TMECH.2021.3124316</bdi></span>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-icon">📄</span>
+            <h2 class="section-title">1. الملخص الكامل (Unabridged Bilingual Abstract)</h2>
+        </div>
+        <div class="quote-box">
+            <strong>الترجمة العربية الكاملة للملخص:</strong> يوفر تآزر اليد (<span class="en-term">Hand Synergy</span>) المستمد من علم الأعصاب أداةً فعالة للأيدي الأنثروبومورفية (البشرية الشكل) لتحقيق إمساك متعدد الاستخدامات بتخطيط وتحكم بسيطين. تهدف هذه الورقة إلى توسيع نطاق التصميم المستوحى من التآزر من الأيدي البشرية الشكل إلى الأيدي الروبوتية العامة متعددة الأصابع (<span class="en-term">General Multifingered Robot Hands</span>) عبر إعادة البناء الميكانيكي للخصائص البيوميكانيكية الحاسمة لتآزر اليد البشرية؛ بحيث لا تكون اليد بالضرورة بشرية المظهر (<span class="en-term">Non-Anthropomorphic in Morphology</span>) ولكنها تؤدي الوظائف الأساسية لليد البشرية. أولاً: تم فحص الميكانيكا الحيوية لتآزر اليد عبر دمج التآزرات الإحصائية مع تشريح الجهاز العضلي الهيكلي (<span class="en-term">Musculoskeletal Anatomy</span>)، واستخلاص <strong>ثلاث خصائص بيوميكانيكية جوهرية</strong> كأساس للتبسيط الميكانيكي. ثانياً: بناءً على هذه الخصائص الثلاث، تم اقتراح منهجية تصميم ليد روبوتية ثلاثية الأصابع وتحليل وظائف الإمساك والمناولة داخل اليد (<span class="en-term">In-Hand Manipulation</span>). أخيراً: تم تطوير نموذج أولي بـ <bdi dir="ltr">12 DOF</bdi> و<bdi dir="ltr">5 Motors</bdi> وإجراء تجارب القوة والإمساك (<bdi dir="ltr">26/27 Feix Grasps</bdi>) والمناولة داخل اليد لإثبات كفاءة منهجية التصميم.
+        </div>
+        <div class="quote-box en">
+            <strong>Verbatim English Abstract:</strong> Hand synergy from neuroscience provides an effective tool for anthropomorphic hands to realize versatile grasping with simple planning and control. This article aims to extend the synergy-inspired design from anthropomorphic hands to general multifingered robot hands by reconstructing mechanically the crucial biomechanical characteristics of hand synergy. The synergy-inspired hands are not necessarily humanoid in morphology but perform primary functions like the human hand. At first, the biomechanics of hand synergy is investigated by combining human hand synergies with the anatomy of the musculoskeletal system. Three biomechanical characteristics of the human hand synergy are explored as a basis for the mechanical simplification of robot hands. Second, based on the three synergy characteristics, a design method of robotic hands is proposed. A three-fingered hand is designed, and some typical grasping and in-hand manipulation functions are analyzed. Finally, a prototype is developed, and experiments of grasping and in-hand manipulation are carried out to validate the effectiveness of the design method.
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-icon">🧬</span>
+            <h2 class="section-title">2. الفجوة البحثية والخصائص البيوميكانيكية الثلاث لتآزر اليد البشرية</h2>
+        </div>
+        <div class="danger-box">
+            <strong>لماذا يفشل تآزر PCA الإحصائي الصرف (Santello 1998) في المناولة الدقيقة؟</strong>
+            أثبت المؤلفون بالاستناد إلى تحليل الأخطاء [32] أن إعادة بناء وضعيات اليد البشرية باستخدام أول مركبتين رئيسيتين (<span class="en-term">First 2 PCs &gt; 80% Variance</span>) يعطي خطأً إجمالياً صغيراً، لكن <strong>الخطأ على مستوى المفصل الواحد ضخم جداً ويصل في مفاصل الإبهام إلى <bdi dir="ltr">80%</bdi></strong>! وهذا الخطأ يدمر قدرة اليد على المناولة الدقيقة داخل اليد (<span class="en-term">In-Hand Manipulation</span>).
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>الخاصية البيوميكانيكية</th>
+                    <th>الأساس التشريحي في اليد البشرية (Musculoskeletal Basis)</th>
+                    <th>التجسيد الميكانيكي في اليد المقترحة (Mechanical Mapping)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. استقلال التباعد/التقارب عن الثني/البسط (<span class="en-term">Ad/Ab ⊥ F/E</span>)</strong></td>
+                    <td>عضلات الثني/البسط (<span class="en-term">FDP, FDS, FPL</span>) تقع في الساعد، بينما عضلات التباعد/التقارب (<span class="en-term">Palmar/Dorsal Interossei, Adductor Pollicis</span>) تقع داخل راحة الكف، وحركتهما مستقلة إحصائياً [35], [36].</td>
+                    <td>فصل موديول <span class="en-term">Ad/Ab</span> (<bdi dir="ltr">3 Joints</bdi> مقادة بمحركين عبر تروس كوكبية تفاضلية <bdi dir="ltr">2-DOF Planetary Gear Differential</bdi>) تماماً عن موديول <span class="en-term">F/E</span> (<bdi dir="ltr">9 Joints</bdi> مقادة بـ <bdi dir="ltr">3</bdi> محركات وأوتار تفاضلية).</td>
+                </tr>
+                <tr>
+                    <td><strong>2. استقلالية الإبهام وتزامن الأصابع (<span class="en-term">Thumb Independence vs. Finger Grouping</span>)</strong></td>
+                    <td>تشترك الأصابع الأربعة في عضلة ثني عميقة واحدة (<span class="en-term">FDP</span>)، بينما يمتلك الإبهام عضلة ثني طويلة مستقلة تماماً في الساعد (<span class="en-term">FPL</span>) وعضلات حصرية، مما يفسر ضعف الارتباط الحركي بين الإبهام والأصابع.</td>
+                    <td>تخصيص محرك مستقل تماماً (<bdi dir="ltr">a_Th</bdi>) لقيادة مفاصل الثني الثلاثة للإبهام عبر آلية تفاضلية مرنة (<span class="en-term">DM-CC</span>) بزوجين من النوابض، بينما يشترك الإصبعان الآخران (<span class="en-term">Finger 1 &amp; Finger 2</span>) في موديول تفاضلي مشترك بمحركين (<bdi dir="ltr">a_F1, a_F2</bdi>).</td>
+                </tr>
+                <tr>
+                    <td><strong>3. الترابط العالي بين <span class="en-term">PIP–DIP</span> واستقلال <span class="en-term">MCP</span></strong></td>
+                    <td>يربط الامتداد الباسط (<span class="en-term">Extensor Expansion</span>) مفصلي <span class="en-term">PIP</span> و<span class="en-term">DIP</span> ليدورا كآلية بدرجة حرية واحدة (<bdi dir="ltr">1-DOF</bdi>) عند تنشيط <span class="en-term">FDP</span> [39]، بينما تعمل العضلات الخراطينية (<span class="en-term">Lumbricals</span>) حصرياً على مفاصل <span class="en-term">MCP</span>.</td>
+                    <td>المحرك <bdi dir="ltr">a_F2</bdi> يقود مفاصل القاعدة (<span class="en-term">MCP: q_F1, q_F4</span>) بشكل مستقل، بينما يقود المحرك <bdi dir="ltr">a_F1</bdi> الحركة التناسبية المتزامنة لمفاصل <span class="en-term">PIP–DIP</span> عبر <bdi dir="ltr">4</bdi> أزواج نوابض توافقية (<bdi dir="ltr">T_F,p1..4</bdi>).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-icon">⚙️</span>
+            <h2 class="section-title">3. البنية الهندسية، الجداول التصميمية (Table I &amp; II)، والنموذج الكينيماتيكي</h2>
+        </div>
+        <p style="margin:4px 0 8px 0;">تتوزع الأصابع الثلاثة (<span class="en-term">Thumb, Finger 1, Finger 2</span>) بتماثل هندسي على رؤوس مثلث متساوي الأضلاع طول ضلعه <bdi dir="ltr">l_0 = 50.8 mm</bdi> على الكف. يمتلك كل إصبع <bdi dir="ltr">4</bdi> مفاصل (<bdi dir="ltr">1 Ad/Ab + 3 F/E</bdi>) بإجمالي <strong><bdi dir="ltr">12</bdi> مفصلاً</strong>:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>الجدول في الورقة</th>
+                    <th>المعلمات الهندسية والقياسات الدقيقة (Unit: mm)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Table I: Structure Parameters of Designed Hand</strong></td>
+                    <td dir="ltr" style="text-align:right;"><bdi dir="ltr">l_0 = 50.8 mm</bdi> (Triangle base side) | <bdi dir="ltr">l_1 = 52 mm</bdi> (Proximal phalanx) | <bdi dir="ltr">l_2 = 35 mm</bdi> (Middle phalanx) | <bdi dir="ltr">l_3 = 35 mm</bdi> (Distal phalanx) | Total finger length = <bdi dir="ltr">122 mm</bdi> | Total hand length = <bdi dir="ltr">232 mm</bdi>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Table II: Gear Differential Mechanism (<bdi dir="ltr">m = 0.5 mm</bdi>)</strong></td>
+                    <td dir="ltr" style="text-align:right;"><bdi dir="ltr">r_1 = 9 mm</bdi>, <bdi dir="ltr">r_1' = 18 mm</bdi>, <bdi dir="ltr">r_h = 12 mm</bdi>, <bdi dir="ltr">r_h' = 20 mm</bdi>, <bdi dir="ltr">r_3 = 15 mm</bdi>, <bdi dir="ltr">r_3' = 20 mm</bdi>, <bdi dir="ltr">r_2 = 3 mm</bdi>, <bdi dir="ltr">r_a1 = 12 mm</bdi>, <bdi dir="ltr">r_ah = 10 mm</bdi>, <bdi dir="ltr">r_a3 = 8 mm</bdi> (Base pipe radius <bdi dir="ltr">≥ 8 mm</bdi>).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="math-block">
+            (1) -2q_T + q_{F1} + q_{F2} = 0  &nbsp;&nbsp;|&nbsp;&nbsp; (2) 2r_h\omega_h = r_1\omega_1 + r_3\omega_3  &nbsp;&nbsp;|&nbsp;&nbsp; (6) (r_{ah}r_h/r_h') : (r_{a1}r_1/r_1') : (r_{a3}r_3/r_3') = 1 : 1 : 1
+        </div>
+        <div class="math-block">
+            (8) \Delta q_A = J_A \Delta a_A = [[1, 0], [0, 1], [2, -1]] \Delta a_A = [D_1, D_2][\Delta e_1, \Delta e_2]^T, &nbsp;&nbsp; D_1 = [1,1,1]^T, &nbsp; D_2 = [0,1,-1]^T
+        </div>
+        <div class="math-block">
+            (12) q_{Th} = 2(R_{Th}^{-1})_{,1} a_{Th} + (R_{Th}^{-1})_{,2:3} T_{Th,p}  &nbsp;&nbsp;|&nbsp;&nbsp; (14) q_F = 2(R_F^{-1})_{,1:2} a_F + (R_F^{-1})_{,3:4} T_{exF} + (R_F^{-1})_{,5:6} T_{inF}
+        </div>
+        <div class="highlight-box">
+            <strong>تفسير المعادلات (11)–(14) لآلية التفاضل ذات الازدواج المرن (<span class="en-term">DM-CC</span>):</strong>
+            يمتد فضاء مفاصل الثني (<span class="en-term">9-D F/E Joint Space</span>) عبر <strong>فضاء جزئي نشط ثلاثي الأبعاد (<span class="en-term">3-D Active Subspace</span>)</strong> تقوده المحركات الثلاثة (<bdi dir="ltr">a_Th, a_F1, a_F2</bdi>) قبل التلامس، و<strong>فضاء جزئي سلبي سداسي الأبعاد (<span class="en-term">6-D Passive Compliance Subspace</span>)</strong> تحكمه <bdi dir="ltr">6</bdi> مجموعات نوابض توافقية للتكيف الذاتي الداخلي (<span class="en-term">Inner-Fingered Adaptability: T_Th,p, T_inF</span>) والتكيف التفاضلي بين الأصابع (<span class="en-term">Inter-Fingered Adaptability: T_exF</span>) بعد التلامس مع الجسم!
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-icon">🧪</span>
+            <h2 class="section-title">4. العتاد الفعلي، تجارب المناولة داخل اليد (Table III)، والمقارنة القياسية (Table IV)</h2>
+        </div>
+        <p style="margin:4px 0 8px 0;"><strong>بنية النموذج الأولي والتحكم:</strong> يستخدم النموذج الأولي <strong><bdi dir="ltr">5</bdi> محركات <span class="en-term">Maxon DC Motors</span></strong>: <bdi dir="ltr">3</bdi> محركات (<span class="en-term">Maxon DCX19S + GPX19 6.6:1 + Encoder ENX16</span>) تقود <bdi dir="ltr">3</bdi> لوالب كروية (<span class="en-term">Ball Screws TBI SKF00401</span>) لحركات الثني/البسط (<span class="en-term">F/E</span>)، ومحركين (<span class="en-term">Maxon DCX16S + GPX16 44:1 + Encoder ENX16</span>) لقيادة التروس الكوكبية التفاضلية لحركات (<span class="en-term">Ad/Ab</span>). زمن الإغلاق الكامل <strong><bdi dir="ltr">1.2 s</bdi></strong>، وأقصى قوة لطرف الإصبع <strong><bdi dir="ltr">10.9 N</bdi></strong> عند تيار <bdi dir="ltr">1.6 A</bdi> (<bdi dir="ltr">≥ 10 N</bdi>)، باستخدام تحكم موقعي مفتوح الحلقة مع تحديد التيار (<span class="en-term">Open-Loop Position + Current-Limiting Control</span>): <bdi dir="ltr">q_g = q_0 + q</bdi> للإمساك، و<bdi dir="ltr">q_m = q_g0 + A n_q</bdi> للمناولة التناسبية المتزامنة.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>اختبار المناولة (Table III — Fig. 16)</th>
+                    <th>الجسم المختبر</th>
+                    <th>الزاوية الابتدائية <bdi dir="ltr">q_g0 (deg)</bdi></th>
+                    <th>نسبة التزامن <bdi dir="ltr">n_q</bdi></th>
+                    <th>السعة <bdi dir="ltr">A</bdi></th>
+                    <th>مدى المناولة والتكرارية (3 Trials)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>(a) دوران في مستوى <span class="en-term">F/E</span> (الإبهام + إصبع 1)</strong></td>
+                    <td>كرة <bdi dir="ltr">R = 25 mm</bdi></td>
+                    <td dir="ltr" style="text-align:right;">[45, 90, 60, 30, 30]</td>
+                    <td dir="ltr" style="text-align:right;">[1, 0, -1, 0, 0]</td>
+                    <td dir="ltr" style="text-align:right;">0 ~ 23</td>
+                    <td dir="ltr" style="text-align:right;"><strong>64° ± 2°</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>(b) إزاحة في مستوى <span class="en-term">F/E</span> (الإبهام + إصبع 1)</strong></td>
+                    <td>كرة <bdi dir="ltr">R = 25 mm</bdi></td>
+                    <td dir="ltr" style="text-align:right;">[45, 75, 55, 30, 30]</td>
+                    <td dir="ltr" style="text-align:right;">[1, -2.5, 0.5, 0, 0]</td>
+                    <td dir="ltr" style="text-align:right;">0 ~ 30</td>
+                    <td dir="ltr" style="text-align:right;"><strong>100 ± 4 mm</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>(c) إزاحة على محور <span class="en-term">Z</span> (إصبع 1 + إصبع 2)</strong></td>
+                    <td>كرة <bdi dir="ltr">R = 25 mm</bdi></td>
+                    <td dir="ltr" style="text-align:right;">[0, 90, 30, 0, 90]</td>
+                    <td dir="ltr" style="text-align:right;">[0, -1, 1, 0, 0]</td>
+                    <td dir="ltr" style="text-align:right;">0 ~ 60</td>
+                    <td dir="ltr" style="text-align:right;"><strong>51.5 ± 0.5 mm</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>(d) دوران حول محور <span class="en-term">Z</span> (الأصابع الثلاثة)</strong></td>
+                    <td>كرة <bdi dir="ltr">R = 30 mm</bdi></td>
+                    <td dir="ltr" style="text-align:right;">[60, 50, 70, 0, 30]</td>
+                    <td dir="ltr" style="text-align:right;">[0, 0, 0, 1, 1]</td>
+                    <td dir="ltr" style="text-align:right;">-30 ~ 30</td>
+                    <td dir="ltr" style="text-align:right;"><strong>35° ± 2°</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>المعيار (Table IV)</th>
+                    <th>BarrettHand [7]</th>
+                    <th>Robotiq 3-Finger [8]</th>
+                    <th>iHY Hand [46]</th>
+                    <th>Schunk SDH [47]</th>
+                    <th>Kinova KG-3 [48]</th>
+                    <th>Chen et al. (2022)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>عدد المفاصل (Joints)</strong></td>
+                    <td dir="ltr" style="text-align:right;">8</td>
+                    <td dir="ltr" style="text-align:right;">10</td>
+                    <td dir="ltr" style="text-align:right;">8</td>
+                    <td dir="ltr" style="text-align:right;">8</td>
+                    <td dir="ltr" style="text-align:right;">6</td>
+                    <td dir="ltr" style="text-align:right;"><strong>12 (Largest)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>المشغلات (Actuators)</strong></td>
+                    <td dir="ltr" style="text-align:right;">4 (1-abd, 3-fe)</td>
+                    <td dir="ltr" style="text-align:right;">4 (1-abd, 3-fe)</td>
+                    <td dir="ltr" style="text-align:right;">5 (2-abd, 3-fe)</td>
+                    <td dir="ltr" style="text-align:right;">7 (1-abd, 6-fe)</td>
+                    <td dir="ltr" style="text-align:right;">3 (0-abd, 3-fe)</td>
+                    <td dir="ltr" style="text-align:right;"><strong>5 (2-abd, 3-fe)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>آلية النقل (Coupling)</strong></td>
+                    <td>Torque switch, worm, cable</td>
+                    <td>Gears and links</td>
+                    <td>Tendon</td>
+                    <td>Worm gears</td>
+                    <td>Cable drive</td>
+                    <td><strong>Gears + DM-CC cable</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>الحجم الكلي / الإصبع</strong></td>
+                    <td dir="ltr" style="text-align:right;">187 / 129 mm</td>
+                    <td dir="ltr" style="text-align:right;">155 mm (Opening)</td>
+                    <td dir="ltr" style="text-align:right;">200 / 115 mm</td>
+                    <td dir="ltr" style="text-align:right;">253 / 155 mm</td>
+                    <td dir="ltr" style="text-align:right;">100 mm (Opening)</td>
+                    <td dir="ltr" style="text-align:right;"><strong>232 / 122 mm</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>الوزن الكلي (Weight)</strong></td>
+                    <td dir="ltr" style="text-align:right;">0.98 kg</td>
+                    <td dir="ltr" style="text-align:right;">2.3 kg</td>
+                    <td dir="ltr" style="text-align:right;">1.35 kg</td>
+                    <td dir="ltr" style="text-align:right;">1.95 kg</td>
+                    <td dir="ltr" style="text-align:right;">0.727 kg</td>
+                    <td dir="ltr" style="text-align:right;"><strong>1.22 kg</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-icon">🎯</span>
+            <h2 class="section-title">5. أسئلة لجنة المناقشة الحرجة وما نأخذه لرسالة الماجستير (Ain Shams M.Sc.)</h2>
+        </div>
+        <div class="success-box">
+            <strong>س1 (د. حمدي): لماذا فشلت يد Chen 2022 في قبضة واحدة فقط من أصل 27 قبضة في تصنيف Feix (وهي قبضة Ventral Grasp)؟</strong><br>
+            <strong>الإجابة:</strong> لأن الترس التفاضلي الكوكبي يربط زوايا التباعد/التقارب بالمعادلة <bdi dir="ltr">-2q_T + q_F1 + q_F2 = 0</bdi>؛ وبالتالي لا يستطيع الإبهام الدوران بشكل مستقل للانتقال إلى نفس جانب الإصبعين الآخرين (<span class="en-term">Thumb cannot swing independently to the same side of the other two fingers</span>). ومع ذلك نجحت اليد في <strong><bdi dir="ltr">26 / 27 (96.3%)</bdi></strong> من قبضات Feix شاملةً الإمساك الجانبي للمفتاح (<span class="en-term">Grasp F4</span>) وتشغيل المقص (<span class="en-term">Distal Grasp cutting</span>).
+        </div>
+        <div class="highlight-box">
+            <strong>س2: ما هي قيود المناولة ثلاثية الأصابع (Tripod Manipulation) التي اعترف بها المؤلفون صراحةً في القسم IV-C؟</strong><br>
+            <strong>الإجابة:</strong> بسبب الترتيب المتماثل للإصبعين <bdi dir="ltr">1</bdi> و<bdi dir="ltr">2</bdi> ووجود <bdi dir="ltr">5</bdi> مشغلات فقط (أقل من <bdi dir="ltr">6 DOF</bdi>)، لا تستطيع اليد تحريك الجسم الممسوك إزاحةً على محور <span class="en-term">Y</span> ولا تدويره حول محور <span class="en-term">X</span>، لكنها تحقق الدوران حول <span class="en-term">Y, Z</span> والإزاحة على <span class="en-term">X, Z</span> بكفاءة عالية وبمجرد أوامر موقعية تناسبية مفتوحة الحلقة (<bdi dir="ltr">q_m = q_g0 + A n_q</bdi>).
+        </div>
+    </div>
+
+</body>
+</html>

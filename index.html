@@ -335,9 +335,9 @@
       <a class="exec-btn primary" href="Master_Hand_Synergy_Ain_Shams_Defense.html" target="_blank">🎬 العرض التفاعلي (12 شريحة بالموشن جرافيك)</a>
       <a class="exec-btn" href="Master_Hand_Synergy_Ain_Shams_Defense.pdf" target="_blank">🖨️ عرض PDF</a>
       <a class="exec-btn" href="Master_Hand_Synergy_Ain_Shams_Defense.pptx" download>📊 تحميل PowerPoint (.pptx)</a>
-      <a class="exec-btn" href="Master_Literature_Review_and_Taxonomy_Matrix.pdf" target="_blank">📑 المراجعة المرجعية ومصفوفة الـ 18 بحثاً (PDF)</a>
-      <a class="exec-btn" href="All_18_Papers_Zero_Fluff_Complete_Master_Guide_Arabic.pdf" target="_blank" style="border-color: #10b981; color: #34d399; font-weight: 800;">📚 الملخص الشامل للـ 18 بيبر بدون حشو (Master Study Guide PDF)</a>
-      <a class="exec-btn" href="All_18_Papers_Zero_Fluff_Complete_Master_Guide_Arabic.html" target="_blank">🌐 قراءة الدليل الشامل (HTML)</a>
+      <a class="exec-btn" href="Master_Literature_Review_and_Taxonomy_Matrix.pdf" target="_blank">📑 المراجعة المرجعية ومصفوفة الأبحاث (PDF)</a>
+      <a class="exec-btn" href="All_18_Papers_Zero_Fluff_Complete_Master_Guide_Arabic.pdf" target="_blank" style="border-color: #10b981; color: #34d399; font-weight: 800;">📚 الدليل الموسوعي الشامل للـ 19 بيبر (58 صفحة • Master Study Guide PDF)</a>
+      <a class="exec-btn" href="All_18_Papers_Zero_Fluff_Complete_Master_Guide_Arabic.html" target="_blank">🌐 قراءة الدليل الشامل للـ 19 بيبر (HTML)</a>
     </div>
   </div>
 
@@ -663,19 +663,19 @@
         isQ1: true,
         title_ar: "تصميم وتجارب يد ذكية ثلاثية الأصابع تعتمد على الخصائص البيوميكانيكية لتآزر اليد البشرية",
         title_en: "Design and Experiments of a Three-Fingered Dexterous Hand Based on Biomechanical Characteristics of Human Hand Synergies",
-        authors: "زيلونغ تشين، بينغ تشن، يانغ شي، دينغكسيانغ هاو (2022)",
+        authors: "ونروي تشين، ياونان وانغ، زيلان شياو، زيلونغ تشاو، كو يان، وتشيونغ لي — جامعة هونان (2022)",
         pdf_file: "Translated_Paper_04_Chen_2022.pdf",
-        inputs: "تصميم ميكانيكي ليد 3 أصابع (إبهام وسبابة ووسطى) تعتمد على آلية تروس وتفاضل أوتار لتجسيد التآزر الأول والثاني لليد.",
-        outputs: "يد روبوتية خفيفة الوزن تزن 450 جراماً وتولد قوة مسك 15 نيوتن وتنجح في إمساك 16 جسماً مختلفاً باستخدام 3 مواتير فقط.",
-        algorithm: "مصفوفة الربط الكينيماتيكي التآزري + تحليل عزم التوازن للأوتار والتفاضل الميكانيكي (Differential Gear Train).",
-        supervisor_target: "الحل الميكانيكي العملي لدكتور حمدي: كيف تنقل متجهات التآزر الرياضية إلى تروس وأوتار فيزيائية مصمتة.",
-        equation: "\mathbf{\tau} = \mathbf{J}_{syn}^T \cdot \mathbf{F}_{tendon}, \quad \mathbf{q}_{joints} = \mathbf{S}_{synergy} \cdot \mathbf{\theta}_{actuators}",
+        inputs: "استخلاص 3 خصائص بيوميكانيكية لتآزر اليد البشرية (استقلال Ad/Ab عن F/E، استقلال الإبهام عبر عضلة FPL مقابل اشتراك الأصابع في FDP، وترابط PIP-DIP مقابل استقلال MCP) لتصميم يد ثلاثية الأصابع متماثلة (12 مفصلاً: 4 لكل إصبع على مثلث l₀=50.8mm) مقادة بـ 5 محركات فقط.",
+        outputs: "نموذج أولي بوزن 1.22 كجم وطول 232 مم وزمن إغلاق 1.2 ثانية وقوة طرف إصبع 10.9 نيوتن (عند 1.6 أمبير)، ينجح في 26 من أصل 27 قبضة قياسية في تصنيف Feix (96.3%) بالإضافة إلى 4 أنماط مناولة داخل اليد (دوران 64°±2° و35°±2° وإزاحة 100±4 مم و51.5±0.5 مم).",
+        algorithm: "آلية تروس كوكبية تفاضلية بدرجتي حرية (2-DOF Planetary Gear Differential: -2q_T + q_F1 + q_F2 = 0) لتمثيل متجهي التآزر الذاتيين D₁=[1,1,1]ᵀ وD₂=[0,1,-1]ᵀ + آلية تفاضلية بأوتار و6 أزواج نوابض توافقية (DM-CC: R_Th 3×3 & R_F 6×6).",
+        supervisor_target: "الحل الميكانيكي العملي لدكتور حمدي: كيف نتجنب خطأ الـ 80% في مفصل الإبهام الناتج عن تآزر PCA الإحصائي الصرف عبر فصل تروس التباعد/التقارب الكوكبية (2-abd) عن أوتار الثني التفاضلية المرنة (3-fe).",
+        equation: "-2q_T + q_{F1} + q_{F2} = 0, \\quad \\Delta \\mathbf{q}_A = \\mathbf{J}_A \\Delta \\mathbf{a}_A, \\quad \\mathbf{q}_F = 2(\\mathbf{R}_F^{-1})_{,1:2}\\mathbf{a}_F + (\\mathbf{R}_F^{-1})_{,3:4}\\mathbf{T}_{exF} + (\\mathbf{R}_F^{-1})_{,5:6}\\mathbf{T}_{inF}",
         hardware: [
-          { name: "محركات السيرفو", model: "Dynamixel XM430-W350-R (3 Actuators)", role: "تفعيل متجهات التآزر عبر شبكة RS485" },
-          { name: "هيكل الأصابع", model: "3D Printed PLA+ & Carbon Fiber", role: "هيكل ميكانيكي خفيف بصلابة عالية" },
-          { name: "حساسات القوة", model: "OptoForce 3-Axis Optical Sensor", role: "قياس قوى التلامس ثلاثية الأبعاد على رؤوس الأصابع" }
+          { name: "محركات الثني (3 F/E Motors)", model: "3× Maxon DCX19S + GPX19 (6.6:1) + ENX16 + Ball Screw TBI SKF00401", role: "قيادة 9 مفاصل ثني/بسط عبر أوتار تفاضلية مرنة DM-CC (6 مجموعات نوابض)" },
+          { name: "محركات التباعد (2 Ad/Ab Motors)", model: "2× Maxon DCX16S + GPX16 (44:1) + ENX16", role: "قيادة التروس الكوكبية التفاضلية (Modulus m=0.5mm) لتوليد الاتجاهين الذاتيين D₁ وD₂" },
+          { name: "منظومة الاستشعار والتحكم", model: "Proprioceptive Encoders (ENX16) + Current Detectors", role: "تحكم موقعي مفتوح الحلقة مع تحديد التيار (q_g = q_0 + q, q_m = q_g0 + A·n_q)" }
         ],
-        golden_script: "'يا دكتور حمدي، بيبر T-MECH 2022 هي الكتالوج التنفيذي لتصميمنا: وضحت بالرسم الهندسي إزاي نربط 3 مواتير بآلية تروس تفاضلية تنفذ متجهات التآزر وتوزع الحركة ذاتياً على الأصابع!'"
+        golden_script: "'يا دكتور حمدي، بيبر Chen 2022 في IEEE/ASME T-MECH أثبتت أن الاعتماد على أول مركبتين PCA إحصائياً بيسبب خطأ بيوصل لـ 80% في مفاصل الإبهام، وعشان كده صمموا يد 12 مفصلاً بـ 5 مواتير Maxon بتفصل تروس الـ Ad/Ab الكوكبية عن أوتار الـ F/E التفاضلية المرنة (DM-CC) وحققوا 26 من 27 قبضة Feix!'"
       },
       {
         id: "p05",
@@ -1025,7 +1025,7 @@
       p01: ["Scano_2023_IEEE_Access_Paper_Analysis_Arabic.pdf", "Scano_2023_IEEE_Access_Paper_Analysis_Arabic.html", "91.27%", "7 MMF Synergies (R²>0.75)"],
       p02: ["Lapresa_2024_Paper_Analysis_Arabic.pdf", "Lapresa_2024_Paper_Analysis_Arabic.html", "89.0% LDA", "Kin+Force Simscape Validated"],
       p03: ["Jarque_Bou_2019_JNER_Paper_Analysis_Arabic.pdf", "Jarque_Bou_2019_JNER_Paper_Analysis_Arabic.html", ">80% (12 PCs)", "3 PCs >50% | 77 Subjects"],
-      p04: ["translated_papers/Translated_Paper_04_Chen_2022.pdf", "translated_papers/Translated_Paper_04_Chen_2022.pdf", "85.0% Grasp", "3 Motors (20 DOF → 3)"],
+      p04: ["Chen_2022_TMech_Paper_Analysis_Arabic.pdf", "Chen_2022_TMech_Paper_Analysis_Arabic.html", "96.3% Feix", "5 Motors (12 DOF • DM-CC)"],
       p05: ["Sun_2022_TRO_Paper_Analysis_Arabic.pdf", "Sun_2022_TRO_Paper_Analysis_Arabic.html", "88.0% Feix", "2 Motors (29/33 Grasps)"],
       p06: ["BRL_Pisa_IIT_SoftHand_Analysis_Arabic.pdf", "BRL_Pisa_IIT_SoftHand_Analysis_Arabic.html", "95.0% Adapt", "1 Motor (£65 Soft+Adaptive)"],
       p07: ["Teng_2021_TNSRE_Paper_Analysis_Arabic.pdf", "Teng_2021_TNSRE_Paper_Analysis_Arabic.html", "91.4% Intra", "85.8% Overall | Force Robust"],
